@@ -96,7 +96,8 @@ in one primary repo; its `CLAUDE.md` says where.
   by the first design that defines the system. Other levels only when they add value.
 - `docs/architecture/README.md` indexes every diagram, one line each, so readers and agents
   see what exists without opening every file. Keep it in sync when adding or deleting one.
-- Diagrams link to the ADRs that shaped them (`%% See docs/adr/NNNN-...` comments).
+- Diagrams link to the ADRs that shaped them (`%% See docs/adr/NNNN-...` comments). When
+  `domain-modeling` replaces an ADR and deletes the old one, repoint those comments to the new ADR.
 - Names match `GLOSSARY.md` and the domain model exactly.
 
 ### Later: `ARCHITECTURE.md`
