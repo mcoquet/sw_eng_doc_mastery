@@ -59,7 +59,7 @@
         "source": "git-subdir",
         "url": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/domain-modeling",
-        "sha": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d"
+        "sha": "64dedfb8f9e7fa11ecdac4d0a3d11f26feabb390"
       },
       "description": "Glossary and ADR discipline, by Matt Pocock (mattpocock/skills), this one skill only, fetched unmodified at a pinned commit.",
       "category": "development"
