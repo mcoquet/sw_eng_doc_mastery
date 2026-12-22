@@ -65,6 +65,9 @@ How to work:
   - anything deferred (with file paths, so it can be filed).
 - **When stuck** (blocked network host, unclear scope, failing baseline), message the
   coordinator instead of waiting.
+- **Usage limits.** The account's usage limit is shared with other sessions, and a session
+  that hits it stops mid-turn. Push your branch early and often so nothing is lost, and don't
+  stretch scope or investigations beyond the brief.
 - **When main moves.** If your PR conflicts, merge main in and push. Don't rebase or
   force-push.
 

@@ -48,6 +48,15 @@ thing that went wrong, then the fix.
   branch merged with main) plus the results page is the gate. A separate verifier session
   was tried and stopped at the human's request: it doubled the cost and found nothing the
   results pages didn't show.
+- **A one-shot check-in is a chore.** Moving a one-shot trigger on by hand each time it fired
+  was the timer-keeping the first retrospective flagged. A recurring hourly trigger, created
+  when a round starts and turned off when it closes, needs no upkeep. With workers messaging
+  the coordinator, it rarely finds anything; that's the point of a backstop.
+- **Workers share one usage limit.** In one round both workers hit the account's 5-hour limit:
+  one sat stopped for 2 hours with unpushed work, the other ran 4 hours against a 1.5-hour
+  estimate. Nothing noticed until a check-in looked at each session. Now the worker prompt says
+  to push early and often and not to stretch scope, and every check-in looks for a stopped
+  worker and nudges it once the limit resets.
 - **Don't cap the number of workers.** A fixed limit made ready work queue for no reason.
   Cards wait only on a dependency the coordinator can name: a blocker, an open decision,
   or shared code.
