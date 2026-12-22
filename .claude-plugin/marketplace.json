@@ -37,7 +37,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/obra/superpowers.git",
-        "ref": "v7.0.2"
+        "ref": "v7.1.0"
       },
       "description": "Superpowers by Jesse Vincent (obra/superpowers), listed here unmodified so doc-mastery can install it as a dependency.",
       "category": "development"
@@ -59,7 +59,7 @@
         "source": "git-subdir",
         "url": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/domain-modeling",
-        "sha": "64dedfb8f9e7fa11ecdac4d0a3d11f26feabb390"
+        "sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
       },
       "description": "Glossary and ADR discipline, by Matt Pocock (mattpocock/skills), this one skill only, fetched unmodified at a pinned commit.",
       "category": "development"
