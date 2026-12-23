@@ -100,11 +100,18 @@ Agree these with the human at the start, then keep to them without asking again:
    - decisions already made (quote the human's answers);
    - what to defer.
 3. **Update the cards** to `status: running`.
-4. **Schedule a check-in**: one one-shot trigger bound to this session (`create_trigger` with
-   `run_once_at`). Its prompt is a self-contained checklist (see below). While anything runs,
-   move it on (`update_trigger run_once_at`) each time it fires. Don't poll with sleeps:
-   workers message you (`@parent`) and wake you.
-5. **Answer workers fast.**
+4. **Turn on the hourly check-in.** It's one recurring trigger bound to this session
+   (`create_trigger`, or `update_trigger` on last round's, with `cron_expression: "0 * * * *"`).
+   Its prompt is a self-contained checklist (see below). It's a backstop, not the main signal:
+   workers message you (`@parent`) and wake you. Don't reschedule it by hand, and don't poll
+   with sleeps. When something changes (a merge, a ruling), rewrite its prompt with
+   `update_trigger` so it stays true after a compaction. A firing that finds nothing new does
+   nothing and doesn't message the human.
+5. **Watch the usage limit.** Workers share the account's usage limit. A worker that hits it
+   stops mid-turn with a failed status, often with work not yet pushed. Each check-in checks
+   every worker with `get_session`. Once the limit has reset, message a stopped worker to carry
+   on, and ask any worker far past its estimate to push now and wrap up.
+6. **Answer workers fast.**
    - **A product question**: put it on Decide and message the human with a one-line summary.
      Tell the worker to carry on with the parts that don't depend on it.
    - **A technical question**: decide it yourself.
@@ -179,7 +186,7 @@ If two workers collide (both edit a file, or one pushes to an already-merged PR)
 
 Close the round when nothing is running and Next is empty:
 1. Add a one-line round note on the tracking epic: the PRs merged, and the follow-ups filed.
-2. Disable the check-in trigger.
+2. Turn the check-in off (`update_trigger enabled: false`); the next round turns it back on.
 3. Message the human. Keep it short and mobile-first:
    - what merged, with the headline result;
    - follow-ups filed;
@@ -189,8 +196,14 @@ Close the round when nothing is running and Next is empty:
 ## Check-in trigger prompt (template)
 
 ```
-Round N check-in. Plan: <roadmap URL> (db collections cards, placement, items, answers).
+Round N hourly check-in (recurring backstop; workers' messages are the main signal).
+Plan: <roadmap URL> (db collections cards, placement, items, answers).
 Merged so far: #A, #B. Still running: worker X (session_…, card cX), worker Y (…).
+Open decisions and their defaults: <item, default, deadline>.
+On each firing:
+1. get_session on every worker. A turn that failed on the usage limit: once it has reset,
+   tell the worker to carry on. Far past its estimate: ask it to push now and wrap up.
+2. If nothing changed, do nothing and don't message <human>.
 For each PR that's up:
 1. merge-tree clean.
 2. Skim the diff.
@@ -202,10 +215,10 @@ For each PR that's up:
 Check placement for new moves to Now and answers waiting on Decide.
 Pull from Next: promote ready cards (blockers merged, no open decisions, no area clash)
 in Next's order, all of them (no worker cap), start their workers, tell <human>.
-While anything runs, move this check-in 1 hour on.
+Don't reschedule this check-in; it recurs hourly by itself.
 When nothing runs and Next is empty:
 - add the round note on #epic;
-- disable this check-in;
+- turn this check-in off (enabled=false);
 - tell <human>.
 ```
 
